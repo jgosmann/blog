@@ -11,6 +11,9 @@ const files = ["**/*.{js,jsx}"];
 
 export default [
   {
+    ignores: [".cache/**", "public/**"],
+  },
+  {
     files,
     languageOptions: {
       ecmaVersion: 2018,
