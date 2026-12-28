@@ -5,6 +5,8 @@ import { fileURLToPath } from "url"
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
 export default {
+  jsxRuntime: "automatic",
+  jsxImportSource: "@emotion/react",
   siteMetadata: {
     title: `Jan's blog`,
     description: `This page mostly serves as an archive of some of my older blog posts by me. I am rarely adding new posts these days.`,
