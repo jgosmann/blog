@@ -67,13 +67,13 @@ const Navigation = ({ posts = [], ...props }) => {
         >
           <source
             type="image/webp"
-            srcSet={`${me200webp}, ${me400webp} 2x, ${me704webp} 3x`}
+            srcSet={`${me200webp.src}, ${me400webp.src} 2x, ${me704webp.src} 3x`}
           />
           <source
             type="image/png"
-            srcSet={`${me200png}, ${me400png} 2x, ${me704png} 3x`}
+            srcSet={`${me200png.src}, ${me400png.src} 2x, ${me704png.src} 3x`}
           />
-          <img alt="me" src={me200png} />
+          <img alt="me" src={me200png.src} />
         </picture>
         <p css={{ margin: "32px 0", fontStyle: "italic" }}>
           This page mostly serves as an archive of some of my older blog posts
