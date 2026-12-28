@@ -24,7 +24,7 @@ const MdxContent = ({ node, children }) => (
 
 MdxContent.propTypes = {
   node: PropTypes.object,
-  children: PropTypes.children,
+  children: PropTypes.node,
 }
 
 export default MdxContent

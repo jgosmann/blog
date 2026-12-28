@@ -17,7 +17,7 @@ const LegalPage = ({ pageContext, children }) => (
 
 LegalPage.propTypes = {
   pageContext: PropTypes.object.isRequired,
-  children: PropTypes.children,
+  children: PropTypes.node,
 }
 
 export default LegalPage

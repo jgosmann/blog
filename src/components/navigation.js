@@ -151,7 +151,7 @@ const Navigation = (props) => {
           }}
         >
           {data.allMdx.nodes
-            .filter((node) => node.parent.sourceInstanceName == "posts")
+            .filter((node) => node.parent.sourceInstanceName === "posts")
             .map((post, i) => (
               <li
                 key={i}

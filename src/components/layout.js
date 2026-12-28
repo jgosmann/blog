@@ -75,7 +75,7 @@ const Layout = ({ children, pageContext, location }) => {
             }
           `}
         />
-        {pageContext.type == "posts" ? (
+        {pageContext.type === "posts" ? (
           <PostLayout pathname={location.pathname} language={pageContext.lang}>
             {children}
           </PostLayout>

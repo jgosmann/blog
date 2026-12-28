@@ -16,27 +16,33 @@ const CryptedEmail = ({ name, domain, tld }) => {
     )
   }
 
-  const onClick = (ev) => {
-    ev.preventDefault()
+  const onClick = () => {
     window.location.href = `mailto:${getEmail()}`
   }
 
   return (
     <>
-      <a
+      <button
+        type="button"
+        aria-label="Email address"
         ref={elem}
-        href="#"
         onClick={onClick}
         data-name={name}
         data-domain={domain}
         data-tld={tld}
         css={{
+          border: "none",
+          padding: 0,
+          background: "transparent",
+          color: "inherit",
+          font: "inherit",
+          cursor: "pointer",
           marginRight: 4,
-          ["&:after"]: {
+          "&:after": {
             content: 'attr(data-name) "@" attr(data-domain) "." attr(data-tld)',
           },
         }}
-      ></a>
+      ></button>
       <CopyButton getCopyText={getEmail} />
     </>
   )

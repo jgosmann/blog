@@ -33,7 +33,7 @@ const LegalLayout = ({ pagePath, node, children, language }) => (
 LegalLayout.propTypes = {
   pagePath: PropTypes.string.isRequired,
   node: PropTypes.object.isRequired,
-  children: PropTypes.children,
+  children: PropTypes.node,
   language: PropTypes.string,
 }
 
