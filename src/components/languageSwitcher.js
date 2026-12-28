@@ -10,7 +10,7 @@ const LanguageSwitcher = ({ path }) => {
   const lang = m && m.length > 2 ? m[2] : "en"
   const targetPath = `${path.replace(
     /(\/(..)\/?)?$/,
-    lang == "en" ? "de" : ""
+    lang === "en" ? "de" : ""
   )}`
 
   const onClick = (ev) => {
@@ -23,7 +23,7 @@ const LanguageSwitcher = ({ path }) => {
       onClick={onClick}
       lang={lang === "en" ? "de" : "en"}
     >
-      {lang == "en" ? (
+      {lang === "en" ? (
         <>
           <FlagDe />
           Deutsche Version

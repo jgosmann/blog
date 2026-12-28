@@ -14,7 +14,7 @@ const PostPage = ({ pageContext, children }) => (
 
 PostPage.propTypes = {
   pageContext: PropTypes.object.isRequired,
-  children: PropTypes.children,
+  children: PropTypes.node,
 }
 
 export default PostPage

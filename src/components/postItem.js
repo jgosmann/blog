@@ -54,7 +54,7 @@ const PostItem = ({ title, date, fields: { timeToRead }, href, language }) => (
       {title}
     </div>
     <FlexList>
-      {language == "de" && (
+      {language === "de" && (
         <li css={metaCss} title="German post/Deutscher Beitrag">
           <FlagDe />
         </li>

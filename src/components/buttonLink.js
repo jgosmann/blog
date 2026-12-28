@@ -20,12 +20,12 @@ const shadedButton = {
   marginLeft: 8,
   marginRight: 8,
 
-  ["&:hover"]: {
+  "&:hover": {
     backgroundColor: highlight,
     background: `linear-gradient(180deg, ${highlight} 60%, ${shade} 100%)`,
   },
 
-  ["&:active"]: {
+  "&:active": {
     transition: "0s",
     background: mainColor,
   },
@@ -64,7 +64,7 @@ const ButtonLink = ({ children, onClick, title }) => {
           color: "#000",
           padding: "1px 4px",
           position: "relative",
-          ["&:hover"]: { color: "#000" },
+          "&:hover": { color: "#000" },
         },
       ]}
       onClick={onClickInternal}

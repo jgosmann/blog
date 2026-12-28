@@ -26,7 +26,7 @@ const PostLayout = ({ children, pathname, language }) => {
       setLastPath(pathname)
       setMenuActive(false)
     }
-  })
+  }, [lastPath, pathname])
   useEffect(() => {
     const hideMenu = () => setMenuActive(false)
     window.addEventListener("resize", hideMenu)
@@ -88,7 +88,7 @@ const PostLayout = ({ children, pathname, language }) => {
             width: infoPaneWidth + postsPaneMaxWidth,
             height: "100%",
             overflow: "hidden",
-            ["&>div"]: {
+            "&>div": {
               height: "100%",
               overflow: "scroll",
             },
