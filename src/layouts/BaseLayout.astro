@@ -1,0 +1,38 @@
+---
+import "../styles/global.css"
+
+interface Props {
+  title?: string
+  description?: string
+  language?: string
+}
+
+const {
+  title,
+  description = "This page mostly serves as an archive of some of my older blog posts by me. I am rarely adding new posts these days.",
+  language = "en",
+} = Astro.props
+const completeTitle = title ? `${title} | Jan's blog` : "Jan's blog"
+---
+
+<!doctype html>
+<html lang={language}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{completeTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={completeTitle} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:creator" content="@jgosmann" />
+    <meta name="twitter:title" content={completeTitle} />
+    <meta name="twitter:description" content={description} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

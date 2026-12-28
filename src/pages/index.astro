@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import Navigation from "../components/navigation"
+import { getCollection } from "astro:content"
+import { estimateReadingTime, formatPostDate, postSlug, type PostSummary } from "../lib/posts"
+
+const entries = await getCollection("posts")
+const posts: PostSummary[] = entries
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .map((entry) => ({
+    slug: postSlug(entry.id),
+    title: entry.data.title,
+    date: entry.data.date,
+    language: entry.data.language,
+    minutes: estimateReadingTime(entry.body ?? ""),
+  }))
+---
+
+<BaseLayout>
+  <Navigation client:load posts={posts} pathname="/" />
+</BaseLayout>

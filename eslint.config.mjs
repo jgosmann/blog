@@ -4,8 +4,7 @@ import js from "@eslint/js";
 import globals from "globals";
 import react from "eslint-plugin-react";
 
-const require = createRequire(import.meta.url);
-const emotion = require("@emotion/eslint-plugin");
+const emotion = createRequire(import.meta.url)("@emotion/eslint-plugin");
 const compatibleReact = fixupPluginRules(react);
 const files = ["**/*.{js,jsx}"];
 

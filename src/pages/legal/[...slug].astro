@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro"
+import LegalLayout from "../../components/legalLayout"
+import CryptedEmail from "../../components/cryptedEmail"
+import CryptedPhone from "../../components/cryptedPhone"
+import MdxLink from "../../components/mdxLink"
+import { getCollection } from "astro:content"
+
+export async function getStaticPaths() {
+  const entries = await getCollection("legal")
+  return entries.map((entry) => {
+    const base = entry.id.replace(/\.mdx$/, "")
+    const match = base.match(/^(.*)\.(de)$/)
+    const slug = match ? `${match[1]}/${match[2]}` : base
+    return { params: { slug }, props: { entry, pagePath: `/legal/${slug}/` } }
+  })
+}
+
+const { entry, pagePath } = Astro.props
+const { Content } = await entry.render()
+---
+
+<BaseLayout title={entry.data.title} language={entry.data.language || "en"}>
+  <LegalLayout
+    client:load
+    pagePath={pagePath}
+    language={entry.data.language || "en"}
+  >
+    <Content
+      components={{
+        Link: MdxLink,
+        CryptedEmail,
+        CryptedPhone,
+      }}
+    />
+  </LegalLayout>
+</BaseLayout>
