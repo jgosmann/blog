@@ -52,6 +52,7 @@ export default [
       "@emotion": fixupPluginRules(emotion),
     },
     rules: {
+      ...react.configs.flat["jsx-runtime"].rules,
       "@emotion/pkg-renaming": "error",
       "react/no-unknown-property": ["error", { ignore: ["css"] }],
     },
