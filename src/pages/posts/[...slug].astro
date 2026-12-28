@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro"
+import PostLayout from "../../components/postLayout"
+import Main from "../../components/main"
+import Toc from "../../components/toc"
+import MdxLink from "../../components/mdxLink"
+import CryptedEmail from "../../components/cryptedEmail"
+import CryptedPhone from "../../components/cryptedPhone"
+import { getCollection } from "astro:content"
+import { estimateReadingTime, formatPostDate, postSlug, type PostSummary } from "../../lib/posts"
+
+export async function getStaticPaths() {
+  const entries = await getCollection("posts")
+  return entries.map((entry) => ({
+    params: { slug: postSlug(entry.id) },
+    props: { entry },
+  }))
+}
+
+const { entry } = Astro.props
+const { Content } = await entry.render()
+const entries = await getCollection("posts")
+const posts: PostSummary[] = entries
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .map((post) => ({
+    slug: postSlug(post.id),
+    title: post.data.title,
+    date: post.data.date,
+    language: post.data.language,
+    minutes: estimateReadingTime(post.body ?? ""),
+  }))
+const slug = postSlug(entry.id)
+const pathname = `/posts/${slug}/`
+---
+
+<BaseLayout title={entry.data.title} language={entry.data.language || "en"}>
+  <PostLayout client:load pathname={pathname} language={entry.data.language || "en"} posts={posts}>
+    <Main title={entry.data.title} client:load>
+      <Content
+        components={{
+          Toc,
+          Link: MdxLink,
+          CryptedEmail,
+          CryptedPhone,
+        }}
+      />
+    </Main>
+  </PostLayout>
+</BaseLayout>

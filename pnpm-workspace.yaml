@@ -1,13 +1,4 @@
-publicHoistPattern:
-  - '*'
-
 allowBuilds:
   '@parcel/watcher': false
-  core-js: false
-  core-js-pure: false
-  es5-ext: false
-  gatsby: true
-  gatsby-cli: true
-  lmdb: false
-  msgpackr-extract: false
+  esbuild: false
   sharp: true
