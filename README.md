@@ -22,3 +22,4 @@ gatsby build
 
 - React <19 because Gatsby is not compatible yet
 - eslint <9 because Gatsby is not compatible yet
+- Sass <2 because Gatsby's Sass plugin requires version 1
