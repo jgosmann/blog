@@ -1,0 +1,152 @@
+---
+import Navigation from "./navigation"
+import NavMenuButton from "./navMenuBtn"
+
+const { posts, pathname, isHome = false } = Astro.props
+---
+
+<div class="site-navigation" data-home={isHome}>
+  {!isHome && <NavMenuButton />}
+  <Navigation posts={posts} pathname={pathname} />
+</div>
+
+<style is:global>
+  html:has(.site-navigation[data-home="false"]),
+  body:has(.site-navigation[data-home="false"]) {
+    overflow: scroll;
+  }
+
+  html:has(.site-navigation[data-open]),
+  body:has(.site-navigation[data-open]) {
+    overflow: hidden;
+  }
+
+  .site-navigation[data-home="false"] > nav {
+    position: fixed;
+    left: 0;
+    top: 40px;
+    height: 0;
+    width: 100%;
+    overflow: scroll;
+    transition: height 250ms ease-out;
+    background-color: #fff;
+  }
+
+  .site-navigation[data-open] > nav {
+    height: calc(100vh - 40px);
+  }
+
+  .site-navigation > button svg {
+    transition: 250ms;
+  }
+
+  .site-navigation[data-open] > button svg {
+    transform: rotate(-180deg);
+  }
+
+  @media (min-width: 1228px) {
+    .site-navigation > button {
+      display: none;
+    }
+
+    .site-navigation[data-home="false"] > nav {
+      width: 564px;
+      top: 0;
+      height: 100%;
+    }
+  }
+
+  @media (min-width: 1548px) {
+    .site-navigation[data-home="false"] > nav {
+      width: 884px;
+      overflow: hidden;
+    }
+
+    .site-navigation[data-home="false"] > nav > div {
+      height: 100%;
+      overflow: scroll;
+    }
+  }
+</style>
+
+<script>
+  import { isTransitionBeforePreparationEvent } from "astro:transitions/client"
+
+  type ScrollPosition = { listOffset: number }
+  const positions = new Map<string, ScrollPosition>()
+  let nextPosition: ScrollPosition | undefined
+
+  function getNavigation() {
+    const root = document.querySelector<HTMLElement>(".site-navigation")
+    const nav = root?.querySelector<HTMLElement>("nav")
+    const posts = nav?.querySelector<HTMLElement>("ol")
+    return root && nav && posts ? { root, nav, posts } : undefined
+  }
+
+  const initialNavigation = getNavigation()
+  if (initialNavigation?.root.dataset.home === "false") {
+    initialNavigation.nav.querySelector(".activePostItem")?.scrollIntoView({
+      block: "start",
+      inline: "nearest",
+    })
+  }
+
+  document.addEventListener("astro:before-preparation", (event) => {
+    if (!isTransitionBeforePreparationEvent(event)) return
+    const navigation = getNavigation()
+    if (navigation) {
+      const top =
+        navigation.root.dataset.home === "true"
+          ? 0
+          : navigation.nav.getBoundingClientRect().top
+      const position = {
+        listOffset: top - navigation.posts.getBoundingClientRect().top,
+      }
+      positions.set(event.from.pathname, position)
+      nextPosition =
+        event.navigationType === "traverse"
+          ? positions.get(event.to.pathname)
+          : position
+    } else {
+      nextPosition = positions.get(event.to.pathname)
+    }
+  })
+
+  document.addEventListener("astro:after-swap", () => {
+    const navigation = getNavigation()
+    if (!navigation || !nextPosition) return
+    const { root, nav, posts } = navigation
+    if (root.dataset.home === "true") {
+      window.scrollTo(
+        0,
+        window.scrollY +
+          posts.getBoundingClientRect().top +
+          nextPosition.listOffset
+      )
+    } else {
+      const scroller = window.matchMedia("(min-width: 1548px)").matches
+        ? posts.parentElement!
+        : nav
+      scroller.scrollTop +=
+        posts.getBoundingClientRect().top -
+        nav.getBoundingClientRect().top +
+        nextPosition.listOffset
+    }
+    nextPosition = undefined
+  })
+
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return
+    const button = event.target.closest(".site-navigation > button")
+    if (!button) return
+    const root = button.parentElement!
+    const open = root.toggleAttribute("data-open")
+    button.setAttribute("aria-expanded", String(open))
+  })
+
+  window.addEventListener("resize", () => {
+    const root = document.querySelector(".site-navigation[data-open]")
+    root?.removeAttribute("data-open")
+    root?.querySelector("button")?.setAttribute("aria-expanded", "false")
+  })
+</script>

@@ -15,7 +15,7 @@ const metaCss = {
   marginRight: 16,
 }
 
-const PostItem = ({ title, date, minutes, href, language }) => (
+const PostItem = ({ title, date, minutes, href, language, active }) => (
   <a
     href={href}
     css={{
@@ -41,12 +41,7 @@ const PostItem = ({ title, date, minutes, href, language }) => (
         color: "#fff",
       },
     }}
-    className={
-      typeof window !== "undefined" &&
-      window.location.pathname.replace(/\/$/, "") === href.replace(/\/$/, "")
-        ? "activePostItem"
-        : undefined
-    }
+    className={active ? "activePostItem" : undefined}
   >
     <div
       css={{
@@ -76,7 +71,8 @@ const PostItem = ({ title, date, minutes, href, language }) => (
 )
 
 PostItem.propTypes = {
-  date: PropTypes.oneOfType([PropTypes.string, PropTypes.instanceOf(Date)]).isRequired,
+  date: PropTypes.oneOfType([PropTypes.string, PropTypes.instanceOf(Date)])
+    .isRequired,
   href: PropTypes.string.isRequired,
   language: PropTypes.oneOf(["de", "en"]),
   fields: {
@@ -85,6 +81,8 @@ PostItem.propTypes = {
     },
   },
   title: PropTypes.string.isRequired,
+  active: PropTypes.bool,
+  minutes: PropTypes.number.isRequired,
 }
 
 export default PostItem

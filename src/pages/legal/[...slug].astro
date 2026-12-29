@@ -22,7 +22,6 @@ const { Content } = await entry.render()
 
 <BaseLayout title={entry.data.title} language={entry.data.language || "en"}>
   <LegalLayout
-    client:load
     pagePath={pagePath}
     language={entry.data.language || "en"}
   >

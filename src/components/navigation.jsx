@@ -1,5 +1,3 @@
-import { useEffect } from "react"
-
 import FlexList from "./flexList"
 import PostItem from "./postItem"
 import { highlight } from "../colors"
@@ -24,17 +22,7 @@ const infoLinkCss = {
   },
 }
 
-const Navigation = ({ posts = [], ...props }) => {
-  useEffect(() => {
-    const active = document.getElementsByClassName("activePostItem")
-    if (active.length > 0) {
-      active[0].scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-        inline: "nearest",
-      })
-    }
-  }, [])
+const Navigation = ({ posts = [], pathname = "/", ...props }) => {
   return (
     <nav
       css={{
@@ -125,21 +113,23 @@ const Navigation = ({ posts = [], ...props }) => {
           }}
         >
           {posts.map((post, i) => (
-              <li
-                key={i}
-                css={{
-                  margin: i > 0 ? "16px 0" : 0,
-                }}
-              >
-                <PostItem
-                  href={
-                    "/posts/" + post.slug
-                  }
-                  {...post}
-                  {...post.frontmatter}
-                />
-              </li>
-            ))}
+            <li
+              key={i}
+              css={{
+                margin: i > 0 ? "16px 0" : 0,
+              }}
+            >
+              <PostItem
+                href={"/posts/" + post.slug + "/"}
+                active={
+                  pathname.replace(/\/$/, "") ===
+                  ("/posts/" + post.slug).replace(/\/$/, "")
+                }
+                {...post}
+                {...post.frontmatter}
+              />
+            </li>
+          ))}
         </FlexList>
       </div>
     </nav>
