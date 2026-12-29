@@ -1,15 +1,19 @@
 @import "normalize.css";
+@import "@fortawesome/fontawesome-svg-core/styles.css";
+@import "prismjs/themes/prism.css";
 
 @font-face {
   font-family: "Lato Light";
-  src: url("/fonts/LatoLatin-Light.woff2") format("woff2"),
+  src:
+    url("/fonts/LatoLatin-Light.woff2") format("woff2"),
     url("/fonts/LatoLatin-Light.woff") format("woff");
   font-display: swap;
 }
 
 @font-face {
   font-family: "Lato Light";
-  src: url("/fonts/LatoLatin-LightItalic.woff2") format("woff2"),
+  src:
+    url("/fonts/LatoLatin-LightItalic.woff2") format("woff2"),
     url("/fonts/LatoLatin-LightItalic.woff") format("woff");
   font-style: italic;
   font-display: swap;
@@ -17,7 +21,8 @@
 
 @font-face {
   font-family: "Lato Light";
-  src: url("/fonts/LatoLatin-Regular.woff2") format("woff2"),
+  src:
+    url("/fonts/LatoLatin-Regular.woff2") format("woff2"),
     url("/fonts/LatoLatin-Regular.woff") format("woff");
   font-weight: bold;
   font-display: swap;
@@ -28,13 +33,25 @@ body {
   font-size: 16px;
 }
 
+main img {
+  max-width: 100%;
+  height: auto;
+}
+
 a {
-  color: #1a73b5;
+  color: #336bc5;
   text-decoration: none;
 }
-a:hover { text-decoration: underline; }
-a:visited { color: #0d5d96; }
-a:active { text-decoration: underline; color: #888; }
+a:hover {
+  text-decoration: underline;
+}
+a:visited {
+  color: #133975;
+}
+a:active {
+  text-decoration: underline;
+  color: #888;
+}
 
 blockquote {
   border: 1px solid #888;
@@ -48,15 +65,28 @@ blockquote {
 pre {
   border-radius: 4px;
   box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+}
+pre[class*="language-"] {
   padding: 0.675em;
 }
-pre, code {
+pre[class*="language-"],
+code {
   font-size: 0.875em;
   line-height: 1.3em;
   background: #f5f2f0;
 }
-code { padding: 0 2px; }
-pre code { padding: 0; }
+code {
+  padding: 0 2px;
+}
+pre[class*="language-"] code {
+  padding: 0;
+}
 
-table { border-collapse: collapse; }
-td, th { padding: 4px; border: 1px solid #444; }
+table {
+  border-collapse: collapse;
+}
+td,
+th {
+  padding: 4px;
+  border-color: #444;
+}

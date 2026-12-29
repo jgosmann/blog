@@ -8,6 +8,9 @@ const NavMenuButton = ({ ...props }) => {
   const [isOpen, setIsOpen] = React.useState(false)
   return (
     <button
+      type="button"
+      aria-label="Toggle navigation"
+      aria-expanded={isOpen || false}
       css={{
         border: "none",
         display: "block",

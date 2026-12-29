@@ -11,6 +11,9 @@ rarely adding new posts these days.
 pnpm run dev
 ```
 
+Internal navigation uses Astro's client router. The post list keeps its scroll
+position across post navigation and browser back/forward navigation.
+
 ## Build and deploy
 
 ```bash

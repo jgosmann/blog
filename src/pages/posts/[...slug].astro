@@ -1,13 +1,14 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro"
 import PostLayout from "../../components/postLayout"
+import SiteNavigation from "../../components/SiteNavigation.astro"
 import Main from "../../components/main"
 import Toc from "../../components/toc"
 import MdxLink from "../../components/mdxLink"
 import CryptedEmail from "../../components/cryptedEmail"
 import CryptedPhone from "../../components/cryptedPhone"
 import { getCollection } from "astro:content"
-import { estimateReadingTime, formatPostDate, postSlug, type PostSummary } from "../../lib/posts"
+import { estimateReadingTime, postSlug, type PostSummary } from "../../lib/posts"
 
 export async function getStaticPaths() {
   const entries = await getCollection("posts")
@@ -34,8 +35,9 @@ const pathname = `/posts/${slug}/`
 ---
 
 <BaseLayout title={entry.data.title} language={entry.data.language || "en"}>
-  <PostLayout client:load pathname={pathname} language={entry.data.language || "en"} posts={posts}>
-    <Main title={entry.data.title} client:load>
+  <SiteNavigation posts={posts} pathname={pathname} />
+  <PostLayout language={entry.data.language || "en"}>
+    <Main title={entry.data.title}>
       <Content
         components={{
           Toc,

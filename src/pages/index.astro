@@ -1,8 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
-import Navigation from "../components/navigation"
+import SiteNavigation from "../components/SiteNavigation.astro"
 import { getCollection } from "astro:content"
-import { estimateReadingTime, formatPostDate, postSlug, type PostSummary } from "../lib/posts"
+import { estimateReadingTime, postSlug, type PostSummary } from "../lib/posts"
 
 const entries = await getCollection("posts")
 const posts: PostSummary[] = entries
@@ -17,5 +17,5 @@ const posts: PostSummary[] = entries
 ---
 
 <BaseLayout>
-  <Navigation client:load posts={posts} pathname="/" />
+  <SiteNavigation posts={posts} pathname="/" isHome />
 </BaseLayout>
