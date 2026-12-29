@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro"
 import PostLayout from "../../components/postLayout"
 import SiteNavigation from "../../components/SiteNavigation.astro"
 import Main from "../../components/main"
-import Toc from "../../components/toc"
+import createToc from "../../components/toc"
 import MdxLink from "../../components/mdxLink"
 import CryptedEmail from "../../components/cryptedEmail"
 import CryptedPhone from "../../components/cryptedPhone"
@@ -19,7 +19,8 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props
-const { Content } = await entry.render()
+const { Content, headings } = await entry.render()
+const Toc = createToc(headings)
 const entries = await getCollection("posts")
 const posts: PostSummary[] = entries
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
