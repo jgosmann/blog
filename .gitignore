@@ -58,6 +58,9 @@ typings/
 .astro/
 dist/
 
+# IntelliJ
+.idea/
+
 # Mac files
 .DS_Store
 
