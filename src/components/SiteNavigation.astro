@@ -70,8 +70,6 @@ const { posts, pathname, isHome = false } = Astro.props
 </style>
 
 <script>
-  import { isTransitionBeforePreparationEvent } from "astro:transitions/client"
-
   type ScrollPosition = { listOffset: number }
   const positions = new Map<string, ScrollPosition>()
   let nextPosition: ScrollPosition | undefined
@@ -92,7 +90,7 @@ const { posts, pathname, isHome = false } = Astro.props
   }
 
   document.addEventListener("astro:before-preparation", (event) => {
-    if (!isTransitionBeforePreparationEvent(event)) return
+    if (event.type !== 'astro:before-preparation') return
     const navigation = getNavigation()
     if (navigation) {
       const top =
