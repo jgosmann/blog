@@ -1,8 +1,26 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
 import Main from "../components/main"
+import SiteNavigation from "../components/SiteNavigation.astro"
+import { getCollection } from "astro:content"
+import  { estimateReadingTime, postSlug, type PostSummary } from "../lib/posts.ts"
+import PostLayout from "../components/postLayout"
+
+const entries = await getCollection("posts")
+const posts: PostSummary[] = entries
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .map((entry) => ({
+    slug: postSlug(entry.id),
+    title: entry.data.title,
+    date: entry.data.date,
+    language: entry.data.language,
+    minutes: estimateReadingTime(entry.body ?? ""),
+  }))
 ---
 
 <BaseLayout title="Not found">
-  <Main title="Page not found" children={[]} />
+  <SiteNavigation posts={posts} pathname="/" isHome={false} />
+  <PostLayout language="en">
+    <Main title="Page not found" children={null} />
+  </PostLayout>
 </BaseLayout>

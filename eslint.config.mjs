@@ -10,7 +10,7 @@ const files = ["**/*.{js,jsx}"];
 
 export default [
   {
-    ignores: [".cache/**", "public/**"],
+    ignores: [".cache/**", "dist/**", "public/**"],
   },
   {
     files,
