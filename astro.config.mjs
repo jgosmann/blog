@@ -6,8 +6,10 @@ export default defineConfig({
   integrations: [react(), mdx()],
   site: "https://blog.jgosmann.de",
   vite: {
-    esbuild: {
-      jsxImportSource: "@emotion/react",
+    oxc: {
+      jsx: {
+        importSource: "@emotion/react",
+      },
     },
   },
   markdown: {
